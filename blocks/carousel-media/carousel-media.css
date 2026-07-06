@@ -1,0 +1,108 @@
+/*
+ * carousel-media — BBC "Recommended Audio" / media promo scroller
+ * Horizontally-scrollable row of fixed-width cards, each with 1:1 square
+ * artwork, a programme title, and an episode title.
+ *
+ * Values extracted from live source https://www.bbc.co.uk/ (getComputedStyle):
+ *   scroller  display:flex row, gap 16px, overflow-x:scroll, scroll-snap-type:x
+ *   card      fixed width 180px, no radius, no padding
+ *   artwork   180x180 (1:1), object-fit:cover
+ *   programme 12px / 400 / lh16px / rgb(84,86,88)
+ *   episode   16px / 400 / lh16px / rgb(0,0,0)
+ */
+
+.carousel-media .carousel-media-slides-container {
+  position: relative;
+}
+
+/* horizontal scroll row */
+.carousel-media .carousel-media-slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  overflow: scroll hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-media .carousel-media-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* fixed-width card */
+.carousel-media .carousel-media-slide {
+  flex: 0 0 auto;
+  width: 180px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+/* square (1:1) artwork; EDS wraps the <picture> in a <p> inside the image cell */
+.carousel-media .carousel-media-slide-image {
+  margin: 0;
+}
+
+.carousel-media .carousel-media-slide-image p {
+  margin: 0;
+}
+
+.carousel-media .carousel-media-slide-image picture {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.carousel-media .carousel-media-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* text: h3<a> = programme title, p = episode title */
+.carousel-media .carousel-media-slide-content {
+  padding: 8px 0 0;
+}
+
+.carousel-media .carousel-media-slide-content h3 {
+  margin: 0 0 4px;
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(84 86 88);
+}
+
+.carousel-media .carousel-media-slide-content h3 a:any-link {
+  color: rgb(84 86 88);
+  text-decoration: none;
+}
+
+.carousel-media .carousel-media-slide-content h3 a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+.carousel-media .carousel-media-slide-content p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--link-hover-color);
+}
+
+/* BBC scroller has no dot indicators or prev/next arrows — hide the ones
+   the block JS injects so the appearance matches the source */
+.carousel-media .carousel-media-slide-indicators,
+.carousel-media nav[aria-label],
+.carousel-media .carousel-media-navigation-buttons {
+  display: none;
+}

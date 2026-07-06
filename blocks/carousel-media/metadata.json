@@ -1,0 +1,38 @@
+{
+  "variantName": "carousel-media",
+  "baseBlock": "carousel",
+  "version": "1.0.0",
+  "created": "2026-07-06T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.bbc.co.uk/",
+    "originPage": "BBC global homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "media-promo-row",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + title + description",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "horizontally scrollable/swipable rows of media promos",
+      "audio/podcast promo carousels",
+      "featured highlight rotators"
+    ],
+    "notSuitableFor": [
+      "static grids that should show all items at once (use cards)",
+      "single stand-alone video (use video/embed)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/index", "/sport", "fifa:/index"],
+    "reuseCount": 3,
+    "lastUsed": "2026-07-06T00:00:00.000Z"
+  }
+}

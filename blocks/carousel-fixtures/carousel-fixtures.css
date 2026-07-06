@@ -1,0 +1,155 @@
+/*
+ * carousel-fixtures — BBC Sport "Scores & Fixtures" style.
+ * Compact fixed-width match tiles in a horizontal scroll strip.
+ * Values extracted from live BBC Sport fixtures module (getComputedStyle):
+ *   tile width 314px (306px card + 4px h-padding each side)
+ *   participant rows on #f8f8f8, 58px tall, 1px white separator
+ *   competition label 13px/16px #181818, team name 18px/22px,
+ *   score/time 32px/32px (winner 500, other 300), crest 42px.
+ */
+
+.carousel-fixtures {
+  --fixture-tile-width: 306px;
+  --fixture-box-bg: #f8f8f8;
+  --fixture-ink: #181818;
+  --fixture-accent: #178197;
+}
+
+.carousel-fixtures .carousel-fixtures-slides-container {
+  position: relative;
+}
+
+.carousel-fixtures .carousel-fixtures-slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  overflow: scroll clip;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-fixtures .carousel-fixtures-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* One fixture tile */
+.carousel-fixtures .carousel-fixtures-slide {
+  flex: 0 0 auto;
+  width: var(--fixture-tile-width);
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  grid-template-areas:
+    'label label'
+    'crest content';
+  align-content: start;
+  column-gap: 8px;
+  min-height: auto;
+  color: var(--fixture-ink);
+  border-left: 3px solid var(--fixture-accent);
+  padding-left: 9px;
+}
+
+/* Home crest (cell 1) */
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-image {
+  grid-area: crest;
+  align-self: center;
+}
+
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-image p {
+  margin: 0;
+}
+
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-image picture,
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-image img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+/* Content cell (comp label + teams line + score/time) */
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Competition label strip on top, spanning full width */
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content h3 {
+  grid-area: label;
+  margin: 0 0 4px;
+  font-family: var(--body-font-family);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--fixture-ink);
+}
+
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content h3 a:any-link {
+  color: var(--fixture-ink);
+  font-weight: 400;
+}
+
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content h3 a:hover {
+  text-decoration: underline;
+}
+
+/* First content paragraph: "Home v Away" + inline away crest */
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content p {
+  margin: 0;
+  background-color: var(--fixture-box-bg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 8px;
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  line-height: 22px;
+  color: var(--fixture-ink);
+}
+
+/* thin white separator between the two stacked info rows */
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content p + p {
+  margin-top: 1px;
+}
+
+/* inline away crest inside the teams line */
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content p picture,
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content p img {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+
+/* the score / kickoff line — bold, right aligned */
+.carousel-fixtures .carousel-fixtures-slide .carousel-fixtures-slide-content p:last-child {
+  justify-content: flex-end;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: 0.02em;
+}
+
+/* Hide the injected carousel chrome — the BBC module shows no dots/arrows
+   inline (BBC uses external prev/next on the heading, not per-slide). */
+.carousel-fixtures .carousel-fixtures-slide-indicators,
+.carousel-fixtures nav[aria-label],
+.carousel-fixtures .carousel-fixtures-navigation-buttons {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .carousel-fixtures .carousel-fixtures-slides {
+    gap: 8px;
+  }
+}

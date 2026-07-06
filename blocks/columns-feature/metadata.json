@@ -1,0 +1,37 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-07-06T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.bbc.co.uk/",
+    "originPage": "BBC global homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "single-feature",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + headline + summary + link",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "single dominant feature story (image beside/above text)",
+      "promo bands pairing imagery with a text/CTA panel"
+    ],
+    "notSuitableFor": [
+      "grids of multiple distinct items (use cards)",
+      "tabular data (use table)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-06T00:00:00.000Z"
+  }
+}

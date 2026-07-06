@@ -1,0 +1,38 @@
+{
+  "variantName": "cards-news",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-07-06T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.bbc.co.uk/",
+    "originPage": "BBC global homepage",
+    "blockPosition": "throughout"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "news-promo-grid",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + headline + summary",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "news/article promo grids",
+      "topic index pages",
+      "story listing sections with thumbnails"
+    ],
+    "notSuitableFor": [
+      "text-only feature lists (use cards no-images)",
+      "single dominant feature (use columns)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/index", "/sport", "fifa:/index"],
+    "reuseCount": 3,
+    "lastUsed": "2026-07-06T00:00:00.000Z"
+  }
+}

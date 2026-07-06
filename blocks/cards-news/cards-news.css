@@ -1,0 +1,121 @@
+/* Block: cards-news — CSS derived from BBC homepage news-grid computed styles.
+ * Extracted (desktop 1280px): 24-col grid, column-gap 16px, row-gap 32px,
+ * lead card spans ~1/2 width with 28/32 headline, secondary cards ~1/4 width
+ * with 18/22 headline, image aspect-ratio 16:9 (1.775) object-fit cover,
+ * paragraphs 14/18, no card borders/backgrounds — clean editorial cards. */
+
+/* ---- List container ---- */
+.cards-news > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px 16px;
+}
+
+/* ---- Card ---- */
+.cards-news > ul > li {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-color);
+  border: 0;
+  border-radius: 0;
+}
+
+/* ---- Image cell ---- */
+.cards-news .cards-news-card-image {
+  line-height: 0;
+  margin: 0;
+}
+
+.cards-news .cards-news-card-image p {
+  margin: 0;
+}
+
+.cards-news .cards-news-card-image picture {
+  display: block;
+}
+
+.cards-news > ul > li img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.775;
+  object-fit: cover;
+}
+
+/* ---- Text cell ---- */
+.cards-news .cards-news-card-body {
+  margin: 0;
+
+  /* 12px gap between image and headline (image cell to text cell) */
+  padding-top: 12px;
+}
+
+/* cards without an image have no media slot to offset from */
+.cards-news .cards-news-no-image .cards-news-card-body {
+  padding-top: 0;
+}
+
+/* ---- Headline (secondary/default card treatment) ---- */
+.cards-news .cards-news-card-body h1,
+.cards-news .cards-news-card-body h2,
+.cards-news .cards-news-card-body h3,
+.cards-news .cards-news-card-body h4,
+.cards-news .cards-news-card-body h5,
+.cards-news .cards-news-card-body h6 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.36px;
+  color: var(--text-color);
+}
+
+.cards-news .cards-news-card-body h3 a:any-link {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.cards-news .cards-news-card-body h3 a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* ---- Summary paragraph ---- */
+.cards-news .cards-news-card-body p {
+  margin: 12px 0 4px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-color);
+}
+
+/* =====================================================================
+   Desktop layout (>= 900px): multi-column grid + lead-story emphasis.
+   BBC uses a 24-col grid where the lead spans 12 cols (1/2) and
+   secondaries span 6 cols (1/4). We approximate with a 4-col grid
+   (each ~= 6 of 24 cols) and let the lead span 2 of 4.
+   ===================================================================== */
+@media (width >= 900px) {
+  .cards-news > ul {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 16px;
+  }
+
+  /* Lead story: larger footprint + emphasized headline */
+  .cards-news > ul > li.cards-news-lead {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .cards-news > ul > li.cards-news-lead .cards-news-card-body h1,
+  .cards-news > ul > li.cards-news-lead .cards-news-card-body h2,
+  .cards-news > ul > li.cards-news-lead .cards-news-card-body h3 {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.56px;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "url": "http://localhost:8899/cleaned.html",
+  "path": "cleaned",
+  "timestamp": "2026-07-06T15:24:39.447Z",
+  "title": "",
+  "template": "sport",
+  "blocks": [
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "cards-news",
+    "carousel-fixtures",
+    "carousel-media"
+  ]
+}

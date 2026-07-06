@@ -1,0 +1,41 @@
+{
+  "variantName": "hero-tournament",
+  "baseBlock": "hero",
+  "version": "1.0.0",
+  "created": "2026-07-06T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.fifa.com/",
+    "originPage": "FIFA.com homepage",
+    "blockPosition": "top"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "tournament-hero",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "background image + logo + heading + tagline + single CTA",
+    "buttonCount": 1,
+    "imageCount": 2
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "branded tournament/competition promo banners",
+      "full-bleed hero banners with a background image and single CTA",
+      "event landing hero sections"
+    ],
+    "notSuitableFor": [
+      "text-beside-image single feature stories (use columns-feature)",
+      "grids of multiple story cards (use cards-news)",
+      "scrollable media/promo rows (use carousel-media)"
+    ]
+  },
+  "sportSpecific": true,
+  "dynamicNote": "Captures FIFA.com's branded FIFA World Cup 2026 tournament banner (logo + heading + tagline + 'Take me there' CTA). Distinct from BBC variants: full-bleed branded banner rather than a text/image feature panel. Visual styling (FIFA blue palette/typography) to be applied in the later design phase.",
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-06T00:00:00.000Z"
+  }
+}

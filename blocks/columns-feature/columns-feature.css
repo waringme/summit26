@@ -1,0 +1,113 @@
+/* Block: columns-feature
+ * BBC large single-feature promo module.
+ * Values extracted from live source computed styles (https://www.bbc.com/,
+ * "london-article" grid feature). Mapped to brand.css tokens where they match.
+ *
+ * Source layout: 24-col grid, image ~66% / text ~32%, column-gap 16px, row-gap 24px.
+ * Image 16:9 (827x465), object-fit: cover, no border-radius.
+ * Headline: BBC Reith Serif 28px/32px, weight 500, letter-spacing -0.56px, #202224.
+ * Summary: BBC Reith Serif 14px/18px, weight 400, #202224.
+ */
+
+/* Row: mobile-first — stack, image on top */
+.columns-feature > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cells */
+.columns-feature > div > div {
+  order: 1;
+}
+
+.columns-feature > div > .columns-feature-img-col {
+  order: 0;
+}
+
+/* Image — 16:9, cover, square corners */
+.columns-feature img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Headline — BBC lead-feature style */
+.columns-feature h3 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.56px;
+  color: var(--text-color);
+}
+
+.columns-feature h3 a:any-link {
+  color: var(--text-color);
+}
+
+.columns-feature h3 a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* Summary paragraph */
+.columns-feature p {
+  margin: 8px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-color);
+}
+
+/* "Read more" link — plain text link, NOT an EDS button pill.
+ * decorateMain() auto-decorates a standalone <p><a> as .button.button-container;
+ * reset that back to a subtle inline serif text link. */
+.columns-feature p.button-container {
+  margin: 8px 0 0;
+}
+
+.columns-feature .button-container a.button:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--link-color);
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+.columns-feature .button-container a.button:hover,
+.columns-feature .button-container a.button:focus {
+  background: none;
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* Desktop — image-dominant two-column grid (~66% / 32%, 16px gap) */
+@media (width >= 900px) {
+  .columns-feature > div {
+    display: grid;
+    grid-template-columns: 66fr 32fr;
+    gap: 24px 16px;
+    align-items: start;
+  }
+
+  .columns-feature > div > div {
+    order: unset;
+  }
+
+  .columns-feature > div > .columns-feature-img-col {
+    order: unset;
+  }
+}

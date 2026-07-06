@@ -1,0 +1,27 @@
+/* BBC brand design tokens — extracted from https://www.bbc.co.uk/ */
+:root {
+  /* fonts — BBC Reith are proprietary; system serif/sans fallbacks used */
+  --heading-font-family: "BBC Reith Serif", georgia, "Times New Roman", serif;
+  --body-font-family: "BBC Reith Sans", helvetica, arial, sans-serif;
+
+  /* colors */
+  --background-color: #fff;
+  --text-color: #202224;
+  --link-color: #202224;
+  --link-hover-color: #000;
+  --light-color: #f0f0f0;
+  --dark-color: #141618;
+
+  /* spacing */
+  --section-padding: 16px;
+  --content-max-width: 1280px;
+  --nav-height: 80px;
+
+  /* heading sizes (desktop) */
+  --heading-size-xxl: 44px;
+  --heading-size-xl: 28px;
+  --heading-size-l: 21px;
+  --heading-size-m: 18px;
+  --heading-size-s: 16px;
+  --heading-size-xs: 14px;
+}

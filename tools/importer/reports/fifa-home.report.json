@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "http://localhost:8899/cleaned.html",
+  "path": "fifa-home",
+  "timestamp": "2026-07-06T16:09:37.157Z",
+  "title": "",
+  "template": "fifa-home",
+  "blocks": [
+    "hero-tournament",
+    "carousel-media",
+    "cards-news",
+    "carousel-fixtures"
+  ]
+}

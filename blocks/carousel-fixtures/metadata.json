@@ -1,0 +1,42 @@
+{
+  "variantName": "carousel-fixtures",
+  "baseBlock": "carousel",
+  "version": "1.0.0",
+  "created": "2026-07-06T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.bbc.co.uk/sport",
+    "originPage": "BBC Sport landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "sports-scores-fixtures",
+    "imagePattern": "icon"
+  },
+  "contentPattern": {
+    "structure": "competition + home team/crest + away team/crest + score-or-kickoff",
+    "buttonCount": 2,
+    "imageCount": 2
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "live scores and fixtures data carousels",
+      "match results/upcoming fixtures rows (team v team + score or kick-off time)",
+      "sports schedule modules presented as horizontally-scrollable tiles"
+    ],
+    "notSuitableFor": [
+      "news/article story grids (use cards-news)",
+      "audio/podcast media promo rows (use carousel-media)",
+      "single dominant feature stories (use columns-feature)",
+      "static league standings/tables shown all at once (use table)"
+    ]
+  },
+  "sportSpecific": true,
+  "dynamicNote": "Captures BBC Sport's live in-play Scores & Fixtures data carousel as a static snapshot; there is no live-data EDS equivalent, so it is modeled as a static fixtures/results carousel.",
+  "usage": {
+    "pagesUsing": ["/sport", "fifa:/index"],
+    "reuseCount": 2,
+    "lastUsed": "2026-07-06T00:00:00.000Z"
+  }
+}

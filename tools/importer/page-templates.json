@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.bbc.co.uk/"
+      ],
+      "representativeUrl": "https://www.bbc.co.uk/",
+      "coverageGaps": [],
+      "description": "BBC global homepage - multi-section news/media landing page with story-card grids, single-feature promo panels, and horizontally-scrollable audio/media rows",
+      "blocks": [
+        {
+          "name": "cards-news",
+          "instances": [
+            "article[class*='IndexPage'] > section:nth-of-type(1)",
+            "article[class*='IndexPage'] > section:nth-of-type(2)",
+            "article[class*='IndexPage'] > section:nth-of-type(4)",
+            "article[class*='IndexPage'] > section:nth-of-type(6)",
+            "article[class*='IndexPage'] > section:nth-of-type(7)",
+            "article[class*='IndexPage'] > section:nth-of-type(8)",
+            "article[class*='IndexPage'] > section:nth-of-type(10)",
+            "article[class*='IndexPage'] > section:nth-of-type(12)",
+            "article[class*='IndexPage'] > section:nth-of-type(14)",
+            "article[class*='IndexPage'] > section:nth-of-type(16)"
+          ]
+        },
+        {
+          "name": "columns-feature",
+          "instances": [
+            "article[class*='IndexPage'] > section:nth-of-type(3)",
+            "article[class*='IndexPage'] > section:nth-of-type(9)",
+            "article[class*='IndexPage'] > section:nth-of-type(13)",
+            "article[class*='IndexPage'] > section:nth-of-type(15)"
+          ]
+        },
+        {
+          "name": "carousel-media",
+          "instances": [
+            "article[class*='IndexPage'] > section:nth-of-type(5)",
+            "article[class*='IndexPage'] > section:nth-of-type(11)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sport",
+      "urls": [
+        "https://www.bbc.co.uk/sport"
+      ],
+      "representativeUrl": "https://www.bbc.co.uk/sport",
+      "coverageGaps": [],
+      "description": "BBC Sport landing page - story/video promo grids, a scores & fixtures data carousel, a podcasts media row, and default-content banners",
+      "blocks": [
+        {
+          "name": "cards-news",
+          "instances": [
+            "main > div:nth-child(4)",
+            "main > div:nth-child(5)",
+            "main > div:nth-child(7)",
+            "main > div:nth-child(8)",
+            "main > div:nth-child(9)",
+            "main > div:nth-child(11)",
+            "main > div:nth-child(12)",
+            "main > div:nth-child(13)",
+            "main > div:nth-child(14)",
+            "main > div:nth-child(15)",
+            "main > div:nth-child(18)"
+          ]
+        },
+        {
+          "name": "carousel-fixtures",
+          "instances": [
+            "main > div:nth-child(6)"
+          ]
+        },
+        {
+          "name": "carousel-media",
+          "instances": [
+            "main > div:nth-child(16)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fifa-home",
+      "urls": [
+        "https://www.fifa.com/"
+      ],
+      "representativeUrl": "https://www.fifa.com/",
+      "coverageGaps": [],
+      "description": "FIFA.com homepage - tournament hero banner, storyteller media strip, news story cards, and a scores/fixtures carousel",
+      "blocks": [
+        {
+          "name": "hero-tournament",
+          "instances": [
+            "#section-4sLo5obLeqM07J2iTCUOLN"
+          ]
+        },
+        {
+          "name": "carousel-media",
+          "instances": [
+            "#section-3vNg6cjflFlHYvMJpmrKG7"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "#section-2TXIs9fcguruhUwogE06XC"
+          ]
+        },
+        {
+          "name": "carousel-fixtures",
+          "instances": [
+            "#section-26sROiQOZIXlflFlS27FRv"
+          ]
+        }
+      ]
+    }
+  ]
+}

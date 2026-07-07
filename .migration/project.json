@@ -1,10 +1,9 @@
 {
-  "type": "xwalk",
+  "type": "da",
   "sites": {
     "summit26": {
       "previewOrg": "waringme",
-      "previewSite": "summit26",
-      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+      "previewSite": "summit26"
     }
   }
 }
